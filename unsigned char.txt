@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+unsigned char modifyRegister(unsigned char reg)
+{
+    // 3rd bit (bit index 2)
+    reg = reg | (1 << 2);
+
+    // 6th bit (bit index 5)
+    reg = reg & ~(1 << 5);
+
+    // Toggle the 1st bit (bit index 0)
+    reg = reg ^ (1 << 0);
+
+    return reg;
+}
+
+int main()
+{
+    unsigned char reg = 55;   
+
+    reg = modifyRegister(reg);
+
+    printf("Modified register value: %u\n", reg);
+
+    return 0;
+}
